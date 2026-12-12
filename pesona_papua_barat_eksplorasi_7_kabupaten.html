@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Jelajahi pesona wisata alam, bahari, dan budaya di 7 kabupaten Provinsi Papua Barat.">
+  <title>Pesona Papua Barat — Eksplorasi 7 Kabupaten</title>
+
+  <!-- Google Fonts (opsional, otomatis fallback ke font sistem jika offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #0f4c5c;
+      --primary-dark: #0a3440;
+      --accent: #e09f3e;
+      --bg-body: #f8fafc;
+      --bg-card: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --border-light: #e2e8f0;
+      --radius-lg: 16px;
+      --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --shadow-hover: 0 14px 28px rgba(15, 23, 42, 0.12);
+      --transition: 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.65;
+    }
+
+    /* ==================== NAVIGASI ==================== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      background: rgba(10, 52, 64, 0.85);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #ffffff;
+      text-decoration: none;
+      letter-spacing: 0.3px;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.9);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* ==================== HERO SECTION ==================== */
+    .hero {
+      min-height: 88vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 1.5rem 4rem;
+      color: #ffffff;
+      /* Gradient overlay gelap tipis di atas foto Hero agar teks kontras & mudah dibaca */
+      /* Ganti URL di bawah dengan foto lokal Anda, contoh: url('images/hero-papua-barat.jpg') */
+      background-image:
+        linear-gradient(
+          180deg,
+          rgba(20, 55, 78, 0.55) 0%,
+          rgba(10, 25, 35, 0.45) 50%,
+          rgba(10, 25, 35, 0.78) 100%
+        ),
+        url('Lidya swiss.jpeg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .hero-content {
+      max-width: 780px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 0.4rem 1rem;
+      margin-bottom: 1.25rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #fef3c7;
+      background: rgba(224, 159, 62, 0.25);
+      border: 1px solid rgba(224, 159, 62, 0.6);
+      border-radius: 999px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+      line-height: 1.15;
+      margin-bottom: 1.25rem;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero p {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: rgba(255, 255, 255, 0.92);
+      margin-bottom: 2rem;
+      max-width: 640px;
+      margin-inline: auto;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      padding: 0.9rem 2rem;
+      background-color: var(--accent);
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border-radius: 999px;
+      transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: #eab308;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(224, 159, 62, 0.35);
+    }
+
+    /* ==================== SECTION DESTINASI ==================== */
+    .section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 5rem 1.5rem;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 3.5rem;
+    }
+
+    .section-header h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.9rem, 3.5vw, 2.75rem);
+      color: var(--primary-dark);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    .destination-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+
+    /* ==================== KARTU KABUPATEN ==================== */
+    .card {
+      background-color: var(--bg-card);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    /* Container gambar dengan rasio seragam & overflow hidden untuk efek hover zoom */
+    .card-image-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background-color: #cbd5e1;
+    }
+
+    .card-image-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition: transform 0.55s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    /* Efek hover zoom halus */
+    .card:hover .card-image-wrapper img {
+      transform: scale(1.05);
+    }
+
+    .card-tag {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      padding: 0.35rem 0.85rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #ffffff;
+      background: rgba(15, 76, 92, 0.85);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border-radius: 999px;
+      letter-spacing: 0.3px;
+    }
+
+    .card-body {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .card-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.45rem;
+      color: var(--primary-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .card-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.25rem;
+      flex-grow: 1;
+    }
+
+    .card-highlight {
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-light);
+      font-size: 0.85rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* ==================== FOOTER ==================== */
+    .footer {
+      background-color: var(--primary-dark);
+      color: rgba(255, 255, 255, 0.82);
+      text-align: center;
+      padding: 3rem 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .footer h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      color: #ffffff;
+      font-size: 1.4rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer p {
+      font-size: 0.9rem;
+      max-width: 560px;
+      margin: 0 auto 1rem;
+    }
+
+    .footer-copy {
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    /* ==================== RESPONSIVE ==================== */
+    @media (max-width: 640px) {
+      .nav-links {
+        gap: 1.1rem;
+      }
+
+      .destination-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section {
+        padding: 3.5rem 1.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigasi -->
+  <header class="navbar">
+    <nav class="nav-container" aria-label="Navigasi Utama">
+      <a href="#beranda" class="brand">Pesona <span>Papua Barat</span></a>
+      <ul class="nav-links">
+        <li><a href="#beranda">Beranda</a></li>
+        <li><a href="#destinasi">7 Kabupaten</a></li>
+        <li><a href="#tentang">Tentang</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="beranda" class="hero">
+    <div class="hero-content">
+      <span class="hero-badge">Surga Kecil di Timur Nusantara</span>
+      <h1>Pesona Alam &amp; Budaya Papua Barat</h1>
+      <p>
+        Dari kabut hutan hujan Pegunungan Arfak hingga senja keemasan di gugusan karst Teluk Triton, temukan keajaiban tujuh kabupaten di jantung Papua Barat.
+      </p>
+      <a href="#destinasi" class="btn-primary">Jelajahi 7 Kabupaten</a>
+    </div>
+  </section>
+
+  <!-- Konten Utama: 7 Kabupaten -->
+  <main id="destinasi" class="section">
+    <div class="section-header">
+      <h2>Destinasi 7 Kabupaten</h2>
+      <p>
+        Setiap kabupaten menyimpan karakter lanskap dan kearifan lokal yang autentik, mulai dari ekosistem bahari, hutan mangrove, hingga danau pegunungan.
+      </p>
+    </div>
+
+    <div class="destination-grid">
+
+      <!-- 1. Kabupaten Manokwari -->
+      <article class="card">
+        <div class="card-image-wrapper">
+          <!-- Ganti src dengan foto lokal Anda, contoh: images/manokwari.jpg -->
+          <img
+            src="rumah kaki seribu.jpeg"
+            alt="Pantai tropis berair jernih dengan suasana pesisir Pulau Mansinam di Manokwari"
+            loading="lazy"
+          >
+          <span class="card-tag">Bahari &amp; Sejarah</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Kabupaten Manokwari</h3>
+          <p class="card-desc">
+            Ibu kota provinsi yang memadukan pesona pantai berpasir putih dengan nilai sejarah tinggi. Perairan jernih di sekitar Pulau Mansinam menjadi daya tarik utama wisata budaya dan bahari.
+          </p>
+          <div class="card-highlight">Sorotan: Pulau Mansinam, Pantai Pasir Putih, Teluk Doreh</div>
+        </div>
+      </article>
+
+      <!-- 2. Kabupaten Manokwari Selatan -->
+      <article class="card">
+        <div class="card-image-wrapper">
+          <!-- Ganti src dengan foto lokal Anda, contoh: images/manokwari-selatan.jpg -->
+          <img
+            src="Lidya pantai.jpeg"
+            alt="Perpaduan pantai tropis dan perbukitan hijau alami di Kabupaten Manokwari Selatan"
+            loading="lazy"
+          >
+          <span class="card-tag">Pesisir &amp; Perbukitan</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Kabupaten Manokwari Selatan</h3>
+          <p class="card-desc">
+            Menawarkan harmoni lanskap antara garis pantai yang tenang dan gugusan perbukitan hijau yang asri. Jalur pesisirnya menyajikan panorama laut terbuka yang memikat.
+          </p>
+          <div class="card-highlight">Sorotan: Pantai Momiwaren, Pesisir Ransiki, Bukit Hijau Oransbari</div>
+        </div>
+      </article>
+
+      <!-- 3. Kabupaten Pegunungan Arfak -->
+      <article class="card">
+        <div class="card-image-wrapper">
+          <!-- Ganti src dengan foto lokal Anda, contoh: images/pegunungan-arfak.jpg -->
+          <img
+            src="Pegaf puncak merah putih.jpeg"
+            alt="Danau pegunungan berkabut yang dikelilingi hutan hujan tropis di Pegunungan Arfak"
+            loading="lazy"
+          >
+          <span class="card-tag">Ekowisata Pegunungan</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Kabupaten Pegunungan Arfak</h3>
+          <p class="card-desc">
+            Dataran tinggi sejuk yang menjadi rumah bagi danau kembar di atas awan dan keanekaragaman hayati endemik, termasuk burung Cenderawasih dan Namdur di hutan hujan tropis.
+          </p>
+          <div class="card-highlight">Sorotan: Danau Anggi Giji &amp; Gida, Birdwatching Kampung Kwau</div>
+        </div>
+      </article>
+
+      <!-- 4. Kabupaten Teluk Bintuni -->
+      <article class="card">
+        <div class="card-image-wrapper">
+          <!-- Ganti src dengan foto lokal Anda, contoh: images/teluk-bintuni.jpg -->
+          <img
+            src="Mangrove.jpeg"
+            alt="Ekosistem hutan mangrove lebat dan aliran sungai alami di Teluk Bintuni"
+            loading="lazy"
+          >
+          <span class="card-tag">Konservasi Mangrove</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Kabupaten Teluk Bintuni</h3>
+          <p class="card-desc">
+            Memiliki salah satu hamparan ekosistem hutan mangrove terbesar dan paling lestari di dunia, dialiri sungai-sungai alami yang kaya akan biota pesisir serta tradisi masyarakat adat.
+          </p>
+          <div class="card-highlight">Sorotan: Hutan Mangrove Teluk Bintuni, Susur Sungai Alami</div>
+        </div>
+      </article>
+
+      <!-- 5. Kabupaten Teluk Wondama -->
+      <article class="card">
+        <div class="card-image-wrapper">
+          <!-- Ganti src dengan foto lokal Anda, contoh: images/teluk-wondama.jpg -->
+          <img
+            src="pulau auri roon.jpeg"
+            alt="Terumbu karang warna-warni dan perairan laut biru jernih di Teluk Wondama"
+            loading="lazy"
+          >
+          <span class="card-tag">Taman Nasional Bahari</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Kabupaten Teluk Wondama</h3>
+          <p class="card-desc">
+            Bagian utama dari Taman Nasional Teluk Cenderawasih dengan taman laut yang memukau, terumbu karang sehat, pulau-pulau kecil eksotis, dan perairan biru sejernih kristal.
+          </p>
+          <div class="card-highlight">Sorotan: Pulau Roon, Taman Nasional Teluk Cenderawasih</div>
+        </div>
+      </article>
+
+      <!-- 6. Kabupaten Fakfak -->
+      <article class="card">
+        <div class="card-image-wrapper">
+          <!-- Ganti src dengan foto lokal Anda, contoh: images/fakfak.jpg -->
+          <img
+            src="Fakfak.jpeg"
+            alt="Air terjun alami di tepi laut dan vegetasi hijau tropis khas Kabupaten Fakfak"
+            loading="lazy"
+          >
+          <span class="card-tag">Air Terjun &amp; Pulau</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Kabupaten Fakfak</h3>
+          <p class="card-desc">
+            Dikenal sebagai Kota Pala dengan fenomena alam langka berupa air terjun yang langsung jatuh ke laut, dikelilingi tebing hijau dan gugusan pulau kecil yang masih sangat alami.
+          </p>
+          <div class="card-highlight">Sorotan: Air Terjun Kiti-Kiti, Pulau Tubir Seram, Wisata Pala</div>
+        </div>
+      </article>
+
+      <!-- 7. Kabupaten Kaimana -->
+      <article class="card">
+        <div class="card-image-wrapper">
+          <!-- Ganti src dengan foto lokal Anda, contoh: images/kaimana.jpg -->
+          <img
+            src="tapak tangan kaimana.jpeg"
+            alt="Pemandangan gugusan pulau karst Teluk Triton Kaimana"
+            loading="lazy"
+          >
+          <span class="card-tag">Kota Senja &amp; Karst</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Kabupaten Kaimana</h3>
+          <p class="card-desc">
+            Tersohor sebagai Kota Senja dengan gradasi langit jingga yang memantul di permukaan laut tenang, berpadu dengan gugusan pulau karst megah dan lukisan dinding prasejarah.
+          </p>
+          <div class="card-highlight">Sorotan: Teluk Triton, Pantai Bantemi, Lukisan Tebing Maimai</div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+      <!-- 7.-->
+       
+</div>
+      </article>
+    </div>
+  </main>
+      <article class="card">
+        <div class="card-image-wrapper">
+          <!-- Ganti src dengan foto lokal Anda, contoh: images/kaimana.jpg -->
+          <img
+            src="Kopi anggi pegaf.jpeg"
+            alt="Panduan Praktis Menjelajahi Papua Barat"
+            loading="lazy"
+          >
+          <span class="card-tag">Kota Senja &amp; Karst</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">RENCANAKAN PERJALANAN ANDA SEKARANG JUGA </h3>
+          <p class="card-desc">
+            Persiapkan perjalanan Anda dengan informasi terbaik mengenai musim kunjungan, akses transportasi, dan etika berwisata di Tanah Papua.
+Waktu Terbaik Berkunjung
+
+April – Oktober (Musim Teduh Bahari)
+Kondisi perairan di Triton Bay, Teluk Wondama, dan pesisir Fakfak umumnya lebih bersahabat untuk jelajah pulau dan bahari.
+Mei – September (Jelajah Pegunungan)
+Lebih ideal untuk menyusuri jalur darat dan pengamatan satwa di Pegunungan Arfak maupun Manokwari Selatan.
+ </div>
+      </article>
+    </div>
+  </main>
+  Pintu Masuk & Rute Utama
+</div>
+      </article>
+    </div>
+  </main>
+  Etika Wisata Budaya & Alam
+</div>
+      </article>
+    </div>
+  </main>
+
+</div>
+      </article>
+    </div>
+  </main>
+Pintu Masuk & Rute Utama
+Manokwari (MKW) & Manokwari Selatan
+Gerbang udara utama menuju Manokwari, jalur darat ke Pegunungan Arfak dan Ransiki, serta akses laut ke Teluk Wondama.
+Kaimana (KNG) & Fakfak (FKQ)
+Akses penerbangan regional menuju Triton Bay, Air Terjun Kayuni, dan gugusan pulau di wilayah selatan.
+Teluk Bintuni (NTI)
+Dapat dijangkau melalui rute udara regional atau perjalanan darat lintas kabupaten dengan perencanaan matang. 
+
+          </p>
+          <div class="card-highlight">Hormati Hak Ulayat & Pemandu Lokal
+Selalu berkoordinasi dengan tuan rumah, tetua kampung, atau pemandu resmi sebelum memasuki kawasan adat dan situs alam.
+Jaga Satwa & Terumbu Karang
+Pertahankan jarak aman dari satwa liar, hindari menyentuh karang, dan patuhi aturan kawasan konservasi.
+Prinsip Tanpa Sampah Plastik
+Bawa kembali sampah pribadi Anda agar kebersihan pulau, sungai, dan pegunungan Papua Barat tetap terjaga. </div>
+        </div>
+      </article>
+
+      
+    </div>
+  <!-- Footer -->
+  <footer id="tentang" class="footer">
+    <h3>Pesona Papua Barat</h3>
+    <p>
+          Kami menyiapkan perjalanan istimewa di papua barat, kepuasan anda adalah prioritas kami, datang dan kunjungi papua barat.Untuk informasi lebih lanjut dapat menghubungi No Whatsapp : 081248426742
+    </p>
+    <p class="footer-copy">&copy; 2026 Pesona Papua Barat. Seluruh hak cipta dilindungi.</p>
+  </footer>
+
+</body>
+</html>
